@@ -1,0 +1,39 @@
+<article class="card">
+  <div class="photo" [attr.data-tone]="product().tone">
+    @if (product().image) {
+      <img class="photo__image" [src]="product().image" [alt]="product().name" width="480" height="600" loading="lazy" />
+    } @else {
+      <img class="photo__mark" src="brand/mascota-pie.png" alt="" width="230" height="372" />
+      <span class="photo__note">Foto próximamente</span>
+    }
+    @if (!product().available) {
+      <span class="badge">Agotado</span>
+    }
+  </div>
+
+  <div class="info">
+    <h3 class="name">{{ product().name }}</h3>
+    <p class="desc">{{ product().description }}</p>
+    <p class="price">{{ price() }}</p>
+  </div>
+
+  <div class="actions">
+    @if (product().available) {
+      <div class="sizes" role="group" aria-label="Elegir talla">
+        <span class="sizes__label">Talla</span>
+        @for (s of product().sizes; track s) {
+          <button
+            type="button"
+            class="size"
+            [class.size--on]="s === size()"
+            [attr.aria-pressed]="s === size()"
+            (click)="pick(s)"
+          >{{ s }}</button>
+        }
+      </div>
+      <a class="button" [href]="link()" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+    } @else {
+      <span class="button button--off" aria-disabled="true">No disponible por ahora</span>
+    }
+  </div>
+</article>
