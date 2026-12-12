@@ -1,4 +1,15 @@
-# MilitoBoutique
+# Milito Boutique
+
+Catálogo de ropa de bebé. No tiene pasarela de pagos: cada prenda lleva a WhatsApp con el pedido ya escrito.
+
+## Cómo editar la tienda
+
+- **Prendas, precios y tallas:** `src/app/data/products.ts`. Para agregar una prenda, copia un bloque y cambia sus datos. Las categorías del filtro se arman solas.
+- **Fotos de las prendas:** guárdalas en `public/products/` y pon la ruta en el campo `image` (por ejemplo `'products/body-azul.jpg'`). Sin foto se muestra la mascota.
+- **Número de WhatsApp, TikTok:** `src/app/config/store.ts`.
+- **Logo y mascota:** `public/brand/`.
+
+## Proyecto Angular
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 

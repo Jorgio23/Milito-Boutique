@@ -1,3 +1,73 @@
-<h1>Milito Boutique</h1>
-<p>Bienvenido a nuestra tienda virtual.</p>
-<p href="https://www.youtube.com/">Bienvenidos</p>
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="brand" href="/" aria-label="Milito Boutique, inicio">
+      <span class="brand__name">Milito</span>
+      <span class="brand__sub">Boutique</span>
+    </a>
+    <a class="site-header__chat" [href]="chatLink" target="_blank" rel="noopener noreferrer">
+      Escríbenos<span class="site-header__more"> por WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="container hero">
+    <div class="hero__text">
+      <h1>Ropa suave para tu bebé</h1>
+      <p class="hero__lead">
+        Mira las prendas, elige la talla y haz tu pedido por WhatsApp. Allí confirmamos
+        disponibilidad, pago y envío.
+      </p>
+      <a class="button" href="#catalogo">Ver prendas</a>
+    </div>
+    <div class="hero__figure" aria-hidden="true">
+      <div class="hero__ring"></div>
+      <img class="hero__mascot" src="brand/mascota-hero.png" alt="" width="247" height="354" />
+    </div>
+  </section>
+
+  <section id="catalogo" class="container catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Catálogo</h2>
+    <div class="filters" role="group" aria-label="Filtrar por categoría">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="filter"
+          [class.filter--on]="category === selected()"
+          [attr.aria-pressed]="category === selected()"
+          (click)="selected.set(category)"
+        >{{ category }}</button>
+      }
+    </div>
+    <div class="grid">
+      @for (product of visible(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </section>
+
+  <section class="container how" aria-labelledby="how-title">
+    <h2 id="how-title">Cómo pedir</h2>
+    <ol>
+      <li><strong>Elige</strong> la prenda y la talla que necesitas.</li>
+      <li><strong>Toca</strong> «Pedir por WhatsApp». Se abre el chat con tu pedido ya escrito.</li>
+      <li><strong>Confirma</strong> con nosotros la disponibilidad, el pago y el envío.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__row">
+    <img class="site-footer__logo" src="brand/logo.png" alt="Milito Boutique" width="447" height="490" />
+    <div class="site-footer__contact">
+      <p>
+        WhatsApp:
+        <a [href]="chatLink" target="_blank" rel="noopener noreferrer">{{ store.whatsappDisplay }}</a>
+      </p>
+      <p>
+        TikTok:
+        <a [href]="store.tiktokUrl" target="_blank" rel="noopener noreferrer">{{ store.tiktokHandle }}</a>
+      </p>
+    </div>
+  </div>
+</footer>
