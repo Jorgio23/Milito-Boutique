@@ -1,3 +1,13 @@
+/* Aviso de vista previa */
+.notice {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--tone-butter);
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 /* Encabezado */
 .site-header {
   border-bottom: 1px solid var(--line);

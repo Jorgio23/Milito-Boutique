@@ -7,4 +7,9 @@ export const STORE = {
   whatsappDisplay: '+57 323 845 2622',
   tiktokUrl: 'https://www.tiktok.com/@militoboutique17',
   tiktokHandle: '@militoboutique17',
+  /**
+   * Muestra un aviso de "vista previa" arriba de la página.
+   * Ponlo en false cuando ya estén las prendas y precios reales.
+   */
+  previewNotice: true as boolean,
 } as const;
