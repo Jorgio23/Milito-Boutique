@@ -39,6 +39,15 @@ describe('ProductCard', () => {
     expect(link()).toContain('Body azul, talla 3-6 m');
   });
 
+  it('asks for the price by WhatsApp and hides the sizes when the product has neither', async () => {
+    await render({ ...product, price: undefined, sizes: [] });
+
+    expect(el().textContent).toContain('Precio por WhatsApp');
+    expect(el().querySelector('button.size')).toBeNull();
+    expect(link()).toContain('Me confirmas el precio');
+    expect(link()).not.toContain('talla');
+  });
+
   it('does not offer an order link when the product is sold out', async () => {
     await render({ ...product, available: false });
 

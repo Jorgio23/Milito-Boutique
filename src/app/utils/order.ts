@@ -17,11 +17,11 @@ export function whatsappLink(message: string): string {
   return `https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-/** Enlace de pedido para una prenda y una talla. */
+/** Enlace de pedido para una prenda y una talla. Sin precio, el mensaje lo pregunta. */
 export function orderLink(product: Pick<Product, 'name' | 'price'>, size: string): string {
   const sizePart = size ? `, talla ${size}` : '';
-  const message =
-    `Hola ${STORE.name}, quiero pedir: ${product.name}${sizePart} ` +
-    `(${formatPrice(product.price)}). ¿Está disponible?`;
-  return whatsappLink(message);
+  const hasPrice = product.price !== undefined;
+  const pricePart = hasPrice ? ` (${formatPrice(product.price as number)})` : '';
+  const question = hasPrice ? '¿Está disponible?' : '¿Me confirmas el precio y si está disponible?';
+  return whatsappLink(`Hola ${STORE.name}, quiero pedir: ${product.name}${sizePart}${pricePart}. ${question}`);
 }
