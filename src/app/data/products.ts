@@ -7,8 +7,9 @@ export interface Product {
   /** Las categorías del filtro se arman solas a partir de este campo. */
   category: string;
   description: string;
-  /** Precio en pesos colombianos, sin puntos. */
-  price: number;
+  /** Precio en pesos colombianos, sin puntos. Si falta, la tienda muestra "Precio por WhatsApp". */
+  price?: number;
+  /** Tallas para elegir. Déjalo vacío ([]) si la talla se acuerda por WhatsApp. */
   sizes: string[];
   /** Color de fondo mientras no haya foto. */
   tone: ProductTone;
@@ -18,69 +19,100 @@ export interface Product {
 }
 
 /**
- * PRODUCTOS DE EJEMPLO.
- * Reemplázalos por las prendas reales de Milito Boutique: nombre, precio, tallas y foto.
- * Para agregar una prenda, copia un bloque y cambia sus datos.
+ * Prendas tomadas del catálogo de WhatsApp Business de Milito Boutique.
+ * Faltan los precios y las tallas: agrégalos con `price: 59900` y `sizes: ['0-3 m', '3-6 m']`.
+ * Para agregar una prenda nueva, copia un bloque y cambia sus datos.
  */
 export const PRODUCTS: Product[] = [
   {
-    id: 'body-manga-larga',
-    name: 'Body manga larga',
-    category: 'Bodies',
-    description: 'Algodón suave con broches en la entrepierna para cambiar el pañal fácil.',
-    price: 28900,
-    sizes: ['0-3 m', '3-6 m', '6-9 m'],
-    tone: 'blue',
-    available: true,
-  },
-  {
-    id: 'conjunto-dos-piezas',
-    name: 'Conjunto de dos piezas',
+    id: 'carters-osito-lila',
+    name: "Carter's tres prendas, osito lila",
     category: 'Conjuntos',
-    description: 'Buzo y pantalón de algodón para el día a día.',
-    price: 54900,
-    sizes: ['3-6 m', '6-9 m', '9-12 m'],
-    tone: 'mint',
-    available: true,
-  },
-  {
-    id: 'vestido-con-lazo',
-    name: 'Vestido con lazo',
-    category: 'Vestidos',
-    description: 'Vestido ligero con lazo en la espalda para ocasiones especiales.',
-    price: 62900,
-    sizes: ['6-9 m', '9-12 m', '12-18 m'],
+    description: 'Conjunto de 3 piezas 100% algodón: buzo o chaqueta, body y pantalón.',
+    sizes: [],
     tone: 'pink',
+    image: 'products/carters-osito-lila.jpg',
     available: true,
   },
   {
-    id: 'pijama-enteriza',
-    name: 'Pijama enteriza',
-    category: 'Pijamas',
-    description: 'Enterizo de felpa suave con pies, para dormir calentito.',
-    price: 47900,
-    sizes: ['0-3 m', '3-6 m', '6-9 m', '9-12 m'],
+    id: 'carters-chaqueta-rosada',
+    name: "Carter's tres prendas, chaqueta rosada",
+    category: 'Conjuntos',
+    description: 'Conjunto de 3 piezas 100% algodón: buzo o chaqueta, body y pantalón.',
+    sizes: [],
+    tone: 'pink',
+    image: 'products/carters-chaqueta-rosada.jpg',
+    available: true,
+  },
+  {
+    id: 'carters-chaqueta-azul',
+    name: "Carter's tres prendas, chaqueta azul",
+    category: 'Conjuntos',
+    description: 'Conjunto de 3 piezas 100% algodón: buzo o chaqueta, body y pantalón.',
+    sizes: [],
+    tone: 'blue',
+    image: 'products/carters-chaqueta-azul.jpg',
+    available: true,
+  },
+  {
+    id: 'carters-aviones',
+    name: "Carter's tres prendas, aviones",
+    category: 'Conjuntos',
+    description: 'Conjunto de 3 piezas 100% algodón: buzo o chaqueta, body y pantalón.',
+    sizes: [],
     tone: 'butter',
+    image: 'products/carters-aviones.jpg',
     available: true,
   },
   {
-    id: 'gorro-y-manoplas',
-    name: 'Gorro y manoplas',
+    id: 'conjunto-chaleco-nino',
+    name: 'Conjunto chaleco niño',
+    category: 'Conjuntos',
+    description: 'Conjunto importado de 3 piezas: chaleco, camisa manga larga y pantalón.',
+    sizes: [],
+    tone: 'butter',
+    image: 'products/conjunto-chaleco-nino.jpg',
+    available: true,
+  },
+  {
+    id: 'bodys-estuche-gancho',
+    name: 'Bodys en estuche o en gancho',
+    category: 'Bodys',
+    description:
+      'Bodys estampados de manga larga o corta, en estuche de 5 o en gancho de 3. También hay pantalones.',
+    sizes: [],
+    tone: 'blue',
+    image: 'products/bodys-estuche-gancho.jpg',
+    available: true,
+  },
+  {
+    id: 'estuche-bodys-5',
+    name: 'Estuche de 5 bodys',
+    category: 'Bodys',
+    description: 'Bodys nacionales de algodón, de la talla 3 meses hasta 12 meses.',
+    sizes: ['3 m', '6 m', '9 m', '12 m'],
+    tone: 'blue',
+    image: 'products/estuche-bodys-5.jpg',
+    available: true,
+  },
+  {
+    id: 'panalera-carters',
+    name: "Pañalera Carter's",
     category: 'Accesorios',
-    description: 'Set tejido de gorro y manoplas para los días fríos.',
-    price: 24900,
-    sizes: ['Única'],
-    tone: 'pink',
+    description: "Pañalera tipo morral de la marca Carter's.",
+    sizes: [],
+    tone: 'blue',
+    image: 'products/panalera-carters.jpg',
     available: true,
   },
   {
-    id: 'body-manga-corta',
-    name: 'Body manga corta',
-    category: 'Bodies',
-    description: 'Body fresco de algodón para el clima cálido.',
-    price: 22900,
-    sizes: ['0-3 m', '3-6 m'],
-    tone: 'butter',
-    available: false,
+    id: 'conjuntos-importados-por-encargo',
+    name: 'Conjuntos importados por encargo',
+    category: 'Conjuntos',
+    description: 'Conjuntos importados que se piden por encargo. Escríbenos por WhatsApp para ver los modelos.',
+    sizes: [],
+    tone: 'pink',
+    image: 'products/importados-vestido-guinda.jpg',
+    available: true,
   },
 ];

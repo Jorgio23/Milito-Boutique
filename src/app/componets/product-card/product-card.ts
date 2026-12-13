@@ -12,7 +12,11 @@ export class ProductCard {
 
   /** Talla elegida. Empieza en la primera y se reinicia si cambia la prenda. */
   protected readonly size = linkedSignal(() => this.product().sizes[0] ?? '');
-  protected readonly price = computed(() => formatPrice(this.product().price));
+  /** Precio listo para mostrar, o null si la prenda no tiene precio. */
+  protected readonly price = computed(() => {
+    const value = this.product().price;
+    return value === undefined ? null : formatPrice(value);
+  });
   protected readonly link = computed(() => orderLink(this.product(), this.size()));
 
   protected pick(size: string): void {

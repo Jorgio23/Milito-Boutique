@@ -4,7 +4,7 @@ Catálogo de ropa de bebé. No tiene pasarela de pagos: cada prenda lleva a What
 
 ## Cómo editar la tienda
 
-- **Prendas, precios y tallas:** `src/app/data/products.ts`. Para agregar una prenda, copia un bloque y cambia sus datos. Las categorías del filtro se arman solas.
+- **Prendas, precios y tallas:** `src/app/data/products.ts`. Para agregar una prenda, copia un bloque y cambia sus datos. Las categorías del filtro se arman solas. Si una prenda no tiene `price`, la tienda muestra "Precio por WhatsApp"; si no tiene tallas (`sizes: []`), no muestra el selector de talla.
 - **Fotos de las prendas:** guárdalas en `public/products/` y pon la ruta en el campo `image` (por ejemplo `'products/body-azul.jpg'`). Sin foto se muestra la mascota.
 - **Número de WhatsApp, TikTok:** `src/app/config/store.ts`.
 - **Logo y mascota:** `public/brand/`.

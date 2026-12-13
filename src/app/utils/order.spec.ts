@@ -18,4 +18,13 @@ describe('order', () => {
     expect(text).toContain('talla 3-6 m');
     expect(text).toMatch(/28\.900/);
   });
+
+  it('asks for the price when the product has none', () => {
+    const url = new URL(orderLink({ name: 'Pañalera' }, ''));
+    const text = url.searchParams.get('text') ?? '';
+
+    expect(text).toContain('Pañalera');
+    expect(text).not.toContain('talla');
+    expect(text).toContain('Me confirmas el precio');
+  });
 });

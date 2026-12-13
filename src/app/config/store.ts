@@ -11,5 +11,5 @@ export const STORE = {
    * Muestra un aviso de "vista previa" arriba de la página.
    * Ponlo en false cuando ya estén las prendas y precios reales.
    */
-  previewNotice: true as boolean,
+  previewNotice: false as boolean,
 } as const;
