@@ -33,7 +33,35 @@ describe('App', () => {
     chip.click();
     await fixture.whenStable();
 
-    const expected = PRODUCTS.filter((p) => p.category === chip.textContent?.trim()).length;
+    const expected = PRODUCTS.filter((p) => p.category === chip.dataset['category']).length;
     expect(el.querySelectorAll('app-product-card').length).toBe(expected);
+    expect(el.querySelector('.catalog__count')?.textContent).toContain(String(expected));
+  });
+
+  it('shows how many items each filter holds', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const first = el.querySelector<HTMLButtonElement>('button.filter');
+    expect(first?.dataset['category']).toBe('Todo');
+    expect(first?.querySelector('.filter__count')?.textContent).toBe(String(PRODUCTS.length));
+  });
+
+  it('filters the catalog when a category ring is touched', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const ring = el.querySelectorAll<HTMLAnchorElement>('app-category-rings a.ring')[1];
+    ring.addEventListener('click', (event) => event.preventDefault());
+    const name = ring.querySelector('.ring__name')?.textContent?.trim();
+    ring.click();
+    await fixture.whenStable();
+
+    const expected = PRODUCTS.filter((p) => p.category === name).length;
+    expect(expected).toBeGreaterThan(0);
+    expect(el.querySelectorAll('app-product-card').length).toBe(expected);
+    expect(el.querySelector('button.filter--on')?.getAttribute('data-category')).toBe(name);
   });
 });

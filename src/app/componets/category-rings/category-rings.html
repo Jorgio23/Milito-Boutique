@@ -1,0 +1,13 @@
+<nav class="container rings" aria-label="Categorías">
+  @for (category of categories(); track category.name) {
+    <a class="ring" href="#catalogo" (click)="chosen.emit(category.name)">
+      <span class="ring__photo" [attr.data-tone]="category.tone">
+        @if (category.image) {
+          <img [src]="category.image" alt="" width="144" height="144" loading="lazy" />
+        }
+      </span>
+      <span class="ring__name">{{ category.name }}</span>
+      <span class="ring__count">{{ category.count }} {{ category.count === 1 ? 'prenda' : 'prendas' }}</span>
+    </a>
+  }
+</nav>

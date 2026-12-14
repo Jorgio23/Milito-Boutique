@@ -1,0 +1,152 @@
+:host {
+  display: block;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 2rem;
+  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+}
+
+.hero__lead {
+  max-width: 32rem;
+  margin: 1.1rem 0 1.9rem;
+  color: var(--ink-soft);
+  font-size: 1.12rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.hero__link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-color: var(--gold-edge);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* La figura imita el logo: aro dorado, la mascota al centro y notas y estrellas alrededor. */
+.hero__figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 21rem);
+  aspect-ratio: 1;
+}
+
+.hero__ring {
+  position: absolute;
+  inset: 0;
+  border: 4px solid transparent;
+  border-radius: 50%;
+  background: linear-gradient(#fff, #fff) padding-box, var(--gold) border-box;
+}
+
+/* Aro punteado: la costura del peluche, que gira muy despacio. */
+.hero__stitch {
+  position: absolute;
+  inset: -7%;
+  border: 2px dashed var(--gold-edge);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: spin 90s linear infinite;
+}
+
+.hero__mascot {
+  position: relative;
+  width: 62%;
+  height: auto;
+  mix-blend-mode: multiply;
+  animation: sway 6s ease-in-out infinite;
+}
+
+.deco {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  background: var(--gold);
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+
+  &--note {
+    -webkit-mask-image: var(--icon-note);
+    mask-image: var(--icon-note);
+    transform: rotate(var(--r));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  &--star {
+    -webkit-mask-image: var(--icon-star);
+    mask-image: var(--icon-star);
+    animation: twinkle 3.6s ease-in-out infinite;
+  }
+}
+
+.n1 { --r: -14deg; width: 2.6rem; left: -9%; top: 16%; }
+.n2 { --r: 12deg; width: 3.2rem; right: -10%; top: 6%; animation-delay: 0.8s; animation-duration: 6.8s; }
+.n3 { --r: -6deg; width: 2rem; left: 2%; bottom: 8%; animation-delay: 1.4s; animation-duration: 7.4s; }
+.s1 { width: 1.3rem; left: 14%; top: -3%; }
+.s2 { width: 1.6rem; right: -2%; top: 52%; animation-delay: 0.9s; animation-duration: 4.1s; }
+.s3 { width: 1rem; left: -4%; top: 56%; animation-delay: 1.6s; animation-duration: 4.6s; }
+.s4 { width: 1.2rem; right: 16%; bottom: -2%; animation-delay: 0.3s; animation-duration: 3.2s; }
+
+@keyframes sway {
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-9px) rotate(var(--r));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__stitch,
+  .hero__mascot,
+  .deco {
+    animation: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__figure {
+    order: -1;
+    width: min(68%, 14.5rem);
+  }
+}

@@ -1,0 +1,26 @@
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container cta__row">
+    <div>
+      <h2 id="cta-title">¿No ves lo que buscas?</h2>
+      <p>Escríbenos por WhatsApp y te ayudamos a encontrarlo.</p>
+    </div>
+    <a class="button" [href]="chatLink" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <img class="footer__logo" src="brand/logo.png" alt="Milito Boutique" width="447" height="490" loading="lazy" />
+    <div class="footer__contact">
+      <p>
+        WhatsApp:
+        <a [href]="chatLink" target="_blank" rel="noopener noreferrer">{{ store.whatsappDisplay }}</a>
+      </p>
+      <p>
+        TikTok:
+        <a [href]="store.tiktokUrl" target="_blank" rel="noopener noreferrer">{{ store.tiktokHandle }}</a>
+      </p>
+    </div>
+    <p class="footer__legal">© {{ year }} {{ store.name }}</p>
+  </div>
+</footer>

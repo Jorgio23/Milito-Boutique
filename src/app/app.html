@@ -15,32 +15,26 @@
 </header>
 
 <main>
-  <section class="container hero">
-    <div class="hero__text">
-      <h1>Ropa suave para tu bebé</h1>
-      <p class="hero__lead">
-        Mira las prendas, elige la talla y haz tu pedido por WhatsApp. Allí confirmamos
-        disponibilidad, pago y envío.
-      </p>
-      <a class="button" href="#catalogo">Ver prendas</a>
-    </div>
-    <div class="hero__figure" aria-hidden="true">
-      <div class="hero__ring"></div>
-      <img class="hero__mascot" src="brand/mascota-hero.png" alt="" width="247" height="354" />
-    </div>
-  </section>
+  <app-hero />
+  <app-category-rings [categories]="rings" (chosen)="selected.set($event)" />
 
   <section id="catalogo" class="container catalog" aria-labelledby="catalog-title">
-    <h2 id="catalog-title">Catálogo</h2>
+    <div class="catalog__head">
+      <h2 id="catalog-title">Catálogo</h2>
+      <p class="catalog__count" aria-live="polite">
+        {{ visible().length }} {{ visible().length === 1 ? 'prenda' : 'prendas' }}
+      </p>
+    </div>
     <div class="filters" role="group" aria-label="Filtrar por categoría">
-      @for (category of categories; track category) {
+      @for (category of categories; track category.name) {
         <button
           type="button"
           class="filter"
-          [class.filter--on]="category === selected()"
-          [attr.aria-pressed]="category === selected()"
-          (click)="selected.set(category)"
-        >{{ category }}</button>
+          [attr.data-category]="category.name"
+          [class.filter--on]="category.name === selected()"
+          [attr.aria-pressed]="category.name === selected()"
+          (click)="selected.set(category.name)"
+        >{{ category.name }}<span class="filter__count">{{ category.count }}</span></button>
       }
     </div>
     <div class="grid">
@@ -50,28 +44,14 @@
     </div>
   </section>
 
-  <section class="container how" aria-labelledby="how-title">
-    <h2 id="how-title">Cómo pedir</h2>
-    <ol>
-      <li><strong>Elige</strong> la prenda y la talla que necesitas.</li>
-      <li><strong>Toca</strong> «Pedir por WhatsApp». Se abre el chat con tu pedido ya escrito.</li>
-      <li><strong>Confirma</strong> con nosotros la disponibilidad, el pago y el envío.</li>
-    </ol>
-  </section>
+  <app-how-to-order />
 </main>
 
-<footer class="site-footer">
-  <div class="container site-footer__row">
-    <img class="site-footer__logo" src="brand/logo.png" alt="Milito Boutique" width="447" height="490" />
-    <div class="site-footer__contact">
-      <p>
-        WhatsApp:
-        <a [href]="chatLink" target="_blank" rel="noopener noreferrer">{{ store.whatsappDisplay }}</a>
-      </p>
-      <p>
-        TikTok:
-        <a [href]="store.tiktokUrl" target="_blank" rel="noopener noreferrer">{{ store.tiktokHandle }}</a>
-      </p>
-    </div>
-  </div>
-</footer>
+<app-site-footer />
+
+<a class="chat-fab" [href]="chatLink" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+    <path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="currentColor" />
+  </svg>
+  <span class="chat-fab__text">Escríbenos</span>
+</a>

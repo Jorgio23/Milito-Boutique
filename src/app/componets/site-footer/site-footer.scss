@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+
+/* Cierre con el dorado de la marca. */
+.cta {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.cta__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-block: 2.5rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+}
+
+.cta p {
+  margin-top: 0.35rem;
+  max-width: 34rem;
+}
+
+.cta .button {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Espacio abajo para que el botón flotante no tape el texto. */
+.footer {
+  padding-block: 2rem 5.5rem;
+}
+
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 3rem;
+}
+
+.footer__logo {
+  width: 7.5rem;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.footer__contact {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.footer a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-color: var(--gold-edge);
+  text-underline-offset: 0.2em;
+}
+
+.footer__legal {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 36rem) {
+  .footer__legal {
+    margin-left: 0;
+    width: 100%;
+  }
+}

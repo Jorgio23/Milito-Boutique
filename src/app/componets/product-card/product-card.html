@@ -6,6 +6,9 @@
       <img class="photo__mark" src="brand/mascota-pie.png" alt="" width="230" height="372" />
       <span class="photo__note">Foto próximamente</span>
     }
+    @if (product().tag) {
+      <span class="badge badge--tag">{{ product().tag }}</span>
+    }
     @if (!product().available) {
       <span class="badge">Agotado</span>
     }

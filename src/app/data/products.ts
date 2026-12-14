@@ -15,6 +15,8 @@ export interface Product {
   tone: ProductTone;
   /** Ruta de la foto dentro de la carpeta public, por ejemplo 'products/body-azul.jpg'. */
   image?: string;
+  /** Etiqueta corta sobre la foto, por ejemplo 'Por encargo' o 'Nuevo'. */
+  tag?: string;
   available: boolean;
 }
 
@@ -113,6 +115,7 @@ export const PRODUCTS: Product[] = [
     sizes: [],
     tone: 'pink',
     image: 'products/importados-vestido-guinda.jpg',
+    tag: 'Por encargo',
     available: true,
   },
 ];

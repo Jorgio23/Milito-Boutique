@@ -17,6 +17,9 @@ export function whatsappLink(message: string): string {
   return `https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+/** Enlace al chat de la tienda para quien quiere ver las prendas o preguntar algo. */
+export const CHAT_LINK = whatsappLink(`Hola ${STORE.name}, quiero ver las prendas disponibles.`);
+
 /** Enlace de pedido para una prenda y una talla. Sin precio, el mensaje lo pregunta. */
 export function orderLink(product: Pick<Product, 'name' | 'price'>, size: string): string {
   const sizePart = size ? `, talla ${size}` : '';
